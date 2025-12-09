@@ -1,0 +1,417 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Book an Appointment" description="Schedule your premium companion experience">
+  <Header />
+
+  <main class="booking-page">
+    <!-- Hero -->
+    <section class="page-hero">
+      <div class="container">
+        <h1>Book an Experience</h1>
+        <p>Complete the form below to request an appointment</p>
+      </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section class="section">
+      <div class="container">
+        <div class="booking-grid">
+          <div class="booking-info">
+            <h2>Booking Information</h2>
+            <p>
+              Thank you for your interest in booking an experience with me. Please fill out
+              the form with as much detail as possible so I can best accommodate your needs.
+            </p>
+
+            <div class="info-cards">
+              <div class="info-card">
+                <h3>Response Time</h3>
+                <p>I typically respond to inquiries within 24 hours.</p>
+              </div>
+              <div class="info-card">
+                <h3>Deposit Required</h3>
+                <p>A 50% deposit is required to confirm your booking.</p>
+              </div>
+              <div class="info-card">
+                <h3>Discretion Assured</h3>
+                <p>All information is kept strictly confidential.</p>
+              </div>
+            </div>
+
+            <div class="contact-alternative">
+              <h3>Prefer Direct Contact?</h3>
+              <p>You can also reach me directly:</p>
+              <a href="/contact" class="btn btn-secondary">Contact Page</a>
+            </div>
+          </div>
+
+          <form class="booking-form" id="bookingForm">
+            <div class="form-section">
+              <h3>Personal Information</h3>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Full Name *</label>
+                  <input type="text" id="name" name="name" required placeholder="Your name">
+                </div>
+                <div class="form-group">
+                  <label for="email">Email *</label>
+                  <input type="email" id="email" name="email" required placeholder="your@email.com">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="phone">Phone Number</label>
+                  <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000">
+                </div>
+                <div class="form-group">
+                  <label for="age">Age *</label>
+                  <input type="number" id="age" name="age" required min="21" placeholder="Must be 21+">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>Booking Details</h3>
+
+              <div class="form-group">
+                <label for="service">Service Type *</label>
+                <select id="service" name="service" required>
+                  <option value="">Select a service...</option>
+                  <option value="dinner">Dinner Companion - $500 (3 hours)</option>
+                  <option value="event">Event Companion - $800 (4 hours)</option>
+                  <option value="travel">Travel Companion - $2,500 (per day)</option>
+                  <option value="vip">VIP Experience - Custom pricing</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="date">Preferred Date *</label>
+                  <input type="date" id="date" name="date" required>
+                </div>
+                <div class="form-group">
+                  <label for="time">Preferred Time *</label>
+                  <input type="time" id="time" name="time" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="duration">Duration</label>
+                  <select id="duration" name="duration">
+                    <option value="standard">Standard (as per service)</option>
+                    <option value="extended">Extended (+2 hours)</option>
+                    <option value="overnight">Overnight</option>
+                    <option value="multiday">Multiple Days</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="location">Location/City *</label>
+                  <input type="text" id="location" name="location" required placeholder="City, State/Country">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>Additional Information</h3>
+
+              <div class="form-group">
+                <label for="occasion">Occasion/Event Type</label>
+                <input type="text" id="occasion" name="occasion" placeholder="e.g., Business dinner, Gala, Private event">
+              </div>
+
+              <div class="form-group">
+                <label for="requests">Special Requests or Notes</label>
+                <textarea id="requests" name="requests" rows="4" placeholder="Any specific preferences, attire requests, or important details..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label for="referral">How did you hear about me?</label>
+                <select id="referral" name="referral">
+                  <option value="">Select...</option>
+                  <option value="search">Search Engine</option>
+                  <option value="social">Social Media</option>
+                  <option value="referral">Personal Referral</option>
+                  <option value="directory">Directory/Listing</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-group checkbox-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" name="age_confirm" required>
+                  <span>I confirm that I am 21 years of age or older *</span>
+                </label>
+              </div>
+
+              <div class="form-group checkbox-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" name="terms" required>
+                  <span>I agree to the <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a> *</span>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg">Submit Booking Request</button>
+
+            <p class="form-note">
+              * Required fields. You will receive a confirmation email once I review your request.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .booking-page {
+    padding-top: 80px;
+  }
+
+  .page-hero {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+    color: var(--color-white);
+    padding: var(--spacing-xl) 0;
+    text-align: center;
+  }
+
+  .page-hero h1 {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .page-hero p {
+    font-size: 1.25rem;
+    opacity: 0.9;
+  }
+
+  .booking-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--spacing-xl);
+    align-items: start;
+  }
+
+  .booking-info h2 {
+    font-size: 1.75rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text);
+  }
+
+  .booking-info > p {
+    color: var(--color-text-light);
+    line-height: 1.7;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .info-cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .info-card {
+    background: var(--color-accent-light);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+  }
+
+  .info-card h3 {
+    font-size: 1rem;
+    color: var(--color-primary-dark);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .info-card p {
+    font-size: 0.9375rem;
+    color: var(--color-text-light);
+  }
+
+  .contact-alternative {
+    background: var(--color-background);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    text-align: center;
+  }
+
+  .contact-alternative h3 {
+    font-size: 1.125rem;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .contact-alternative p {
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  /* Form Styles */
+  .booking-form {
+    background: var(--color-white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+
+  .form-section {
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-lg);
+    border-bottom: 1px solid var(--color-background-alt);
+  }
+
+  .form-section:last-of-type {
+    border-bottom: none;
+    margin-bottom: var(--spacing-md);
+    padding-bottom: 0;
+  }
+
+  .form-section h3 {
+    font-size: 1.25rem;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .form-group {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-xs);
+    font-size: 0.9375rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--color-background-alt);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-family: var(--font-body);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background: var(--color-white);
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(74, 144, 184, 0.1);
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: var(--color-text-light);
+    opacity: 0.6;
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .checkbox-group {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+    cursor: pointer;
+    font-weight: 400;
+  }
+
+  .checkbox-label input[type="checkbox"] {
+    width: auto;
+    margin-top: 3px;
+  }
+
+  .checkbox-label span {
+    font-size: 0.9375rem;
+    color: var(--color-text-light);
+  }
+
+  .checkbox-label a {
+    color: var(--color-primary);
+  }
+
+  .btn-lg {
+    width: 100%;
+    padding: var(--spacing-md);
+    font-size: 1.125rem;
+  }
+
+  .form-note {
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    margin-top: var(--spacing-md);
+  }
+
+  @media (max-width: 1024px) {
+    .booking-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .booking-info {
+      order: 2;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .page-hero h1 {
+      font-size: 2.25rem;
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+
+    .booking-form {
+      padding: var(--spacing-md);
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('bookingForm');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    // In a real implementation, this would send the form data to a server
+    alert('Thank you for your booking request! I will review your inquiry and respond within 24 hours.');
+
+    form.reset();
+  });
+
+  // Set minimum date to today
+  const dateInput = document.getElementById('date') as HTMLInputElement;
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+  }
+</script>

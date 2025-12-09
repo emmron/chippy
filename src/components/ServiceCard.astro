@@ -1,0 +1,141 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  price: string;
+  duration: string;
+  features: string[];
+  featured?: boolean;
+}
+
+const { title, description, price, duration, features, featured = false } = Astro.props;
+---
+
+<article class:list={['service-card', { featured }]}>
+  {featured && <span class="featured-badge">Most Popular</span>}
+  <h3 class="service-title">{title}</h3>
+  <p class="service-description">{description}</p>
+
+  <div class="service-pricing">
+    <span class="price">{price}</span>
+    <span class="duration">{duration}</span>
+  </div>
+
+  <ul class="service-features">
+    {features.map(feature => (
+      <li>
+        <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        {feature}
+      </li>
+    ))}
+  </ul>
+
+  <a href="/booking" class:list={['btn', featured ? 'btn-primary' : 'btn-secondary']}>
+    Book Now
+  </a>
+</article>
+
+<style>
+  .service-card {
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .service-card.featured {
+    border: 2px solid var(--color-primary);
+    transform: scale(1.05);
+  }
+
+  .service-card.featured:hover {
+    transform: scale(1.05) translateY(-8px);
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    color: var(--color-white);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .service-title {
+    font-size: 1.5rem;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .service-description {
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-md);
+    line-height: 1.6;
+  }
+
+  .service-pricing {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .price {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+  }
+
+  .duration {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .service-features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: var(--spacing-md);
+    flex-grow: 1;
+  }
+
+  .service-features li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) 0;
+    color: var(--color-text);
+    font-size: 0.9375rem;
+  }
+
+  .check-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--color-primary);
+    stroke-width: 3;
+    flex-shrink: 0;
+  }
+
+  .service-card .btn {
+    width: 100%;
+  }
+</style>

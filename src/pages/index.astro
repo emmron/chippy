@@ -1,0 +1,453 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Home">
+  <Header />
+
+  <Hero
+    title="Chippy Frey"
+    subtitle="Experience elegance, sophistication, and unforgettable moments. Premium companion services for the discerning individual."
+  />
+
+  <!-- About Section -->
+  <section class="section about-section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="/images/IMG_1141.jpeg" alt="Chippy Frey" class="about-photo" />
+        </div>
+        <div class="about-content">
+          <h2 class="section-title" style="text-align: left;">About Me</h2>
+          <p class="about-text">
+            Welcome to my world of refined companionship. I'm Chippy Frey, a sophisticated
+            and engaging companion dedicated to creating memorable experiences for
+            discerning clients.
+          </p>
+          <p class="about-text">
+            Whether you're seeking a captivating presence for a social event, a charming
+            dinner companion, or simply want to enjoy quality time with someone who
+            appreciates the finer things in life, I'm here to make your experience
+            exceptional.
+          </p>
+          <div class="about-stats">
+            <div class="stat">
+              <span class="stat-number">5+</span>
+              <span class="stat-label">Years Experience</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">100%</span>
+              <span class="stat-label">Discretion</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">VIP</span>
+              <span class="stat-label">Service</span>
+            </div>
+          </div>
+          <a href="/about" class="btn btn-primary">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Preview -->
+  <section class="section services-preview">
+    <div class="container">
+      <h2 class="section-title">Services</h2>
+      <p class="section-subtitle">
+        Tailored experiences designed for your preferences and desires
+      </p>
+
+      <div class="services-grid">
+        <div class="service-preview-card">
+          <div class="service-icon">🌟</div>
+          <h3>Dinner Companion</h3>
+          <p>Elegant company for fine dining experiences and social occasions</p>
+        </div>
+        <div class="service-preview-card">
+          <div class="service-icon">🎭</div>
+          <h3>Event Companion</h3>
+          <p>Sophisticated presence for galas, parties, and corporate events</p>
+        </div>
+        <div class="service-preview-card">
+          <div class="service-icon">✈️</div>
+          <h3>Travel Companion</h3>
+          <p>Charming company for business trips and exotic getaways</p>
+        </div>
+        <div class="service-preview-card">
+          <div class="service-icon">💎</div>
+          <h3>VIP Experience</h3>
+          <p>Exclusive, personalized experiences tailored to your desires</p>
+        </div>
+      </div>
+
+      <div class="services-cta">
+        <a href="/services" class="btn btn-primary">View All Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content Preview -->
+  <section class="section content-preview-section">
+    <div class="container">
+      <h2 class="section-title">Exclusive Content</h2>
+      <p class="section-subtitle">
+        Access my premium photo sets and video content
+      </p>
+
+      <div class="content-preview-grid">
+        <div class="content-preview-card">
+          <div class="preview-icon">📸</div>
+          <h3>Photo Sets</h3>
+          <p>Professional, tasteful photography collections</p>
+          <span class="preview-count">20+ Sets Available</span>
+        </div>
+        <div class="content-preview-card">
+          <div class="preview-icon">🎬</div>
+          <h3>Videos</h3>
+          <p>Exclusive video content just for subscribers</p>
+          <span class="preview-count">15+ Videos</span>
+        </div>
+        <div class="content-preview-card">
+          <div class="preview-icon">✨</div>
+          <h3>Bundles</h3>
+          <p>Value packages combining photos and videos</p>
+          <span class="preview-count">Save Up to 30%</span>
+        </div>
+      </div>
+
+      <div class="content-cta">
+        <a href="/content" class="btn btn-primary">Browse Content</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section testimonials-section">
+    <div class="container">
+      <h2 class="section-title">Client Experiences</h2>
+
+      <div class="testimonials-grid">
+        <blockquote class="testimonial">
+          <p>"An absolutely wonderful experience. Chippy is charming, intelligent, and made our evening unforgettable."</p>
+          <cite>— J.R., Business Executive</cite>
+        </blockquote>
+        <blockquote class="testimonial">
+          <p>"Professional, discreet, and genuinely engaging. I couldn't have asked for a better companion at my event."</p>
+          <cite>— M.S., Entrepreneur</cite>
+        </blockquote>
+        <blockquote class="testimonial">
+          <p>"Chippy exceeded all expectations. Her presence elevated the entire evening."</p>
+          <cite>— A.K., Attorney</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Ready for an Unforgettable Experience?</h2>
+        <p>Book your appointment today or explore my exclusive content</p>
+        <div class="cta-buttons">
+          <a href="/booking" class="btn btn-primary">Book Now</a>
+          <a href="/contact" class="btn btn-secondary">Get in Touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
+
+<style>
+  /* About Section */
+  .about-section {
+    background: var(--color-white);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: var(--spacing-xl);
+    align-items: center;
+  }
+
+  .about-image {
+    position: relative;
+  }
+
+  .about-photo {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .about-content .section-title::after {
+    margin-left: 0;
+  }
+
+  .about-text {
+    color: var(--color-text-light);
+    line-height: 1.8;
+    margin-bottom: var(--spacing-md);
+    font-size: 1.0625rem;
+  }
+
+  .about-stats {
+    display: flex;
+    gap: var(--spacing-lg);
+    margin: var(--spacing-lg) 0;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+  }
+
+  .stat-label {
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Services Preview */
+  .services-preview {
+    background: var(--color-background);
+  }
+
+  .section-subtitle {
+    text-align: center;
+    color: var(--color-text-light);
+    max-width: 600px;
+    margin: -2rem auto var(--spacing-lg);
+    font-size: 1.125rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-md);
+  }
+
+  .service-preview-card {
+    background: var(--color-white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+  }
+
+  .service-preview-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .service-icon {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .service-preview-card h3 {
+    font-size: 1.25rem;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .service-preview-card p {
+    font-size: 0.9375rem;
+    color: var(--color-text-light);
+    line-height: 1.5;
+  }
+
+  .services-cta {
+    text-align: center;
+    margin-top: var(--spacing-lg);
+  }
+
+  /* Content Preview */
+  .content-preview-section {
+    background: var(--color-white);
+  }
+
+  .content-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+  }
+
+  .content-preview-card {
+    background: linear-gradient(135deg, var(--color-accent-light), var(--color-background-alt));
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  .content-preview-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .preview-icon {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .content-preview-card h3 {
+    font-size: 1.375rem;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .content-preview-card p {
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .preview-count {
+    display: inline-block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    background: var(--color-white);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-full);
+  }
+
+  .content-cta {
+    text-align: center;
+    margin-top: var(--spacing-lg);
+  }
+
+  /* Testimonials */
+  .testimonials-section {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+    color: var(--color-white);
+  }
+
+  .testimonials-section .section-title {
+    color: var(--color-white);
+  }
+
+  .testimonials-section .section-title::after {
+    background: linear-gradient(90deg, var(--color-accent-light), var(--color-accent));
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-md);
+  }
+
+  .testimonial {
+    background: rgba(255, 255, 255, 0.1);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(10px);
+  }
+
+  .testimonial p {
+    font-style: italic;
+    line-height: 1.7;
+    margin-bottom: var(--spacing-sm);
+    font-size: 1.0625rem;
+  }
+
+  .testimonial cite {
+    font-style: normal;
+    font-size: 0.875rem;
+    opacity: 0.8;
+  }
+
+  /* CTA Section */
+  .cta-section {
+    background: var(--color-background-alt);
+  }
+
+  .cta-content {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-content h2 {
+    font-size: 2.25rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text);
+  }
+
+  .cta-content p {
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-md);
+    font-size: 1.125rem;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .services-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+
+    .about-image {
+      max-width: 300px;
+      margin: 0 auto;
+    }
+
+    .about-content .section-title {
+      text-align: center;
+    }
+
+    .about-content .section-title::after {
+      margin: var(--spacing-sm) auto 0;
+    }
+
+    .about-stats {
+      justify-content: center;
+    }
+
+    .services-grid,
+    .content-preview-grid,
+    .testimonials-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cta-buttons .btn {
+      width: 100%;
+      max-width: 280px;
+    }
+  }
+</style>

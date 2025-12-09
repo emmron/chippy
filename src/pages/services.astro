@@ -1,0 +1,357 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+
+const services = [
+  {
+    title: "Dinner Companion",
+    description: "Enjoy an evening of fine dining with engaging conversation and elegant company.",
+    price: "$500",
+    duration: "3 hours",
+    features: [
+      "Fine dining experience",
+      "Intelligent conversation",
+      "Elegant attire",
+      "Flexible restaurant choice"
+    ]
+  },
+  {
+    title: "Event Companion",
+    description: "Make a lasting impression at your next social or corporate event.",
+    price: "$800",
+    duration: "4 hours",
+    featured: true,
+    features: [
+      "Galas & formal events",
+      "Corporate functions",
+      "Social gatherings",
+      "Professional demeanor",
+      "Networking support"
+    ]
+  },
+  {
+    title: "Travel Companion",
+    description: "Explore new destinations with a charming and adventurous companion.",
+    price: "$2,500",
+    duration: "Per day",
+    features: [
+      "Domestic & international",
+      "Business trip company",
+      "Vacation companionship",
+      "Travel planning assistance",
+      "24-hour availability"
+    ]
+  },
+  {
+    title: "VIP Experience",
+    description: "A fully customized, premium experience tailored to your unique desires.",
+    price: "Custom",
+    duration: "Flexible",
+    features: [
+      "Personalized itinerary",
+      "Extended availability",
+      "Luxury accommodations",
+      "Exclusive access",
+      "Concierge service"
+    ]
+  }
+];
+---
+
+<Layout title="Services" description="Explore premium companion services tailored to your needs">
+  <Header />
+
+  <main class="services-page">
+    <!-- Hero -->
+    <section class="page-hero">
+      <div class="container">
+        <h1>Services</h1>
+        <p>Tailored experiences designed for your preferences</p>
+      </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="section">
+      <div class="container">
+        <div class="services-grid">
+          {services.map(service => (
+            <ServiceCard {...service} />
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section how-it-works">
+      <div class="container">
+        <h2 class="section-title">How It Works</h2>
+
+        <div class="steps-grid">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h3>Choose Your Service</h3>
+            <p>Browse my services and select the experience that best fits your needs.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <h3>Submit Inquiry</h3>
+            <p>Fill out the booking form with your preferred date, time, and any special requests.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <h3>Confirmation</h3>
+            <p>I'll review your request and confirm availability within 24 hours.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <h3>Enjoy</h3>
+            <p>Relax and enjoy an unforgettable experience tailored just for you.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section">
+      <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+
+        <div class="faq-grid">
+          <details class="faq-item">
+            <summary>What is your cancellation policy?</summary>
+            <p>Cancellations made 48+ hours in advance receive a full refund. Cancellations within 24-48 hours receive a 50% refund. No refunds for cancellations less than 24 hours before the appointment.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I pay for services?</summary>
+            <p>Payment is accepted via bank transfer, cryptocurrency, or cash. A 50% deposit is required to confirm your booking, with the remainder due before the appointment.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is discretion guaranteed?</summary>
+            <p>Absolutely. Your privacy is my top priority. All interactions and personal information are kept strictly confidential.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I request specific attire or themes?</summary>
+            <p>Yes! I'm happy to accommodate reasonable requests for attire, themes, or specific preferences. Please mention these in your booking inquiry.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do you travel for appointments?</summary>
+            <p>Yes, I'm available for travel both domestically and internationally. Travel expenses are covered by the client in addition to the service fee.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How far in advance should I book?</summary>
+            <p>I recommend booking at least one week in advance for standard appointments and 2-4 weeks for travel or extended engagements.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Ready to Book?</h2>
+          <p>Submit your inquiry today and let's create an unforgettable experience together.</p>
+          <a href="/booking" class="btn btn-primary">Book Now</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .services-page {
+    padding-top: 80px;
+  }
+
+  .page-hero {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+    color: var(--color-white);
+    padding: var(--spacing-xl) 0;
+    text-align: center;
+  }
+
+  .page-hero h1 {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .page-hero p {
+    font-size: 1.25rem;
+    opacity: 0.9;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-md);
+    align-items: start;
+  }
+
+  /* How It Works */
+  .how-it-works {
+    background: var(--color-white);
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-md);
+  }
+
+  .step {
+    text-align: center;
+    padding: var(--spacing-md);
+  }
+
+  .step-number {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 auto var(--spacing-sm);
+    font-family: var(--font-heading);
+  }
+
+  .step h3 {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-text);
+  }
+
+  .step p {
+    color: var(--color-text-light);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  /* FAQ */
+  .faq-section {
+    background: var(--color-background);
+  }
+
+  .faq-grid {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .faq-item {
+    background: var(--color-white);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .faq-item summary {
+    padding: var(--spacing-md);
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--color-text);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s ease;
+  }
+
+  .faq-item summary:hover {
+    background: var(--color-background);
+  }
+
+  .faq-item summary::marker {
+    display: none;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary::after {
+    content: '+';
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    transition: transform 0.3s ease;
+  }
+
+  .faq-item[open] summary::after {
+    transform: rotate(45deg);
+  }
+
+  .faq-item p {
+    padding: 0 var(--spacing-md) var(--spacing-md);
+    color: var(--color-text-light);
+    line-height: 1.7;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--color-background-alt);
+  }
+
+  .cta-box {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+    color: var(--color-white);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .cta-box h2 {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .cta-box p {
+    opacity: 0.9;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .cta-box .btn-primary {
+    background: var(--color-white);
+    color: var(--color-primary-dark);
+  }
+
+  .cta-box .btn-primary:hover {
+    background: var(--color-accent-light);
+  }
+
+  @media (max-width: 1024px) {
+    .services-grid,
+    .steps-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .page-hero h1 {
+      font-size: 2.25rem;
+    }
+
+    .services-grid,
+    .steps-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .services-grid > :nth-child(2) {
+      order: -1;
+    }
+  }
+</style>

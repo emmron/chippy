@@ -1,0 +1,179 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  price: string;
+  type: 'photo' | 'video' | 'bundle';
+  imageCount?: number;
+  videoLength?: string;
+  preview?: string;
+}
+
+const { title, description, price, type, imageCount, videoLength, preview } = Astro.props;
+
+const typeIcons = {
+  photo: '📸',
+  video: '🎬',
+  bundle: '✨'
+};
+
+const typeLabels = {
+  photo: 'Photo Set',
+  video: 'Video',
+  bundle: 'Bundle'
+};
+---
+
+<article class="content-card">
+  <div class="content-preview">
+    <div class="preview-placeholder">
+      <span class="type-icon">{typeIcons[type]}</span>
+      <span class="type-label">{typeLabels[type]}</span>
+    </div>
+    <div class="preview-overlay">
+      <span class="preview-text">Preview</span>
+    </div>
+  </div>
+
+  <div class="content-info">
+    <div class="content-meta">
+      <span class="content-type">{typeLabels[type]}</span>
+      {imageCount && <span class="content-count">{imageCount} photos</span>}
+      {videoLength && <span class="content-count">{videoLength}</span>}
+    </div>
+
+    <h3 class="content-title">{title}</h3>
+    <p class="content-description">{description}</p>
+
+    <div class="content-footer">
+      <span class="content-price">{price}</span>
+      <button class="btn btn-primary btn-sm">Purchase</button>
+    </div>
+  </div>
+</article>
+
+<style>
+  .content-card {
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+  }
+
+  .content-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .content-preview {
+    position: relative;
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, var(--color-accent-light), var(--color-accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .preview-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+
+  .type-icon {
+    font-size: 3rem;
+  }
+
+  .type-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .preview-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(30, 58, 79, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    cursor: pointer;
+  }
+
+  .content-card:hover .preview-overlay {
+    opacity: 1;
+  }
+
+  .preview-text {
+    color: var(--color-white);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 2px solid var(--color-white);
+    border-radius: var(--radius-full);
+  }
+
+  .content-info {
+    padding: var(--spacing-md);
+  }
+
+  .content-meta {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .content-type {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-primary);
+    background: var(--color-accent-light);
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+  }
+
+  .content-count {
+    font-size: 0.75rem;
+    color: var(--color-text-light);
+  }
+
+  .content-title {
+    font-size: 1.25rem;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .content-description {
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    line-height: 1.5;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .content-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .content-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  .btn-sm {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 0.75rem;
+  }
+</style>

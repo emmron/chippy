@@ -1,0 +1,151 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Terms of Service">
+  <Header />
+
+  <main class="legal-page">
+    <section class="page-hero">
+      <div class="container">
+        <h1>Terms of Service</h1>
+        <p>Last updated: December 2024</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="legal-content">
+          <h2>Agreement to Terms</h2>
+          <p>
+            By accessing my website and booking my services, you agree to be bound by these
+            Terms of Service. If you do not agree with any part of these terms, please do
+            not use my services.
+          </p>
+
+          <h2>Age Requirement</h2>
+          <p>
+            You must be at least 21 years of age to use my services. By making a booking,
+            you confirm that you meet this age requirement.
+          </p>
+
+          <h2>Services Provided</h2>
+          <p>
+            I provide legal companion services including but not limited to: dinner companionship,
+            event attendance, travel companionship, and social engagements. All services are
+            provided on a time-based basis.
+          </p>
+
+          <h2>Booking & Payment</h2>
+          <ul>
+            <li>A 50% deposit is required to confirm bookings</li>
+            <li>The remaining balance is due before the appointment</li>
+            <li>Accepted payment methods include bank transfer, cryptocurrency, and cash</li>
+            <li>All bookings are subject to availability</li>
+          </ul>
+
+          <h2>Cancellation Policy</h2>
+          <ul>
+            <li>48+ hours notice: Full refund</li>
+            <li>24-48 hours notice: 50% refund</li>
+            <li>Less than 24 hours: No refund</li>
+            <li>I reserve the right to cancel with full refund at my discretion</li>
+          </ul>
+
+          <h2>Client Conduct</h2>
+          <p>
+            Respectful behavior is expected at all times. I reserve the right to terminate
+            any engagement immediately if conduct becomes inappropriate, with no refund provided.
+          </p>
+
+          <h2>Confidentiality</h2>
+          <p>
+            I maintain strict confidentiality regarding all client interactions. I expect
+            the same discretion from clients regarding our engagements.
+          </p>
+
+          <h2>Limitation of Liability</h2>
+          <p>
+            My services are provided "as is" and I make no warranties regarding the outcome
+            of any engagement. My liability is limited to the fees paid for the specific service.
+          </p>
+
+          <h2>Changes to Terms</h2>
+          <p>
+            I reserve the right to modify these terms at any time. Continued use of my
+            services after changes constitutes acceptance of the new terms.
+          </p>
+
+          <h2>Contact</h2>
+          <p>
+            Questions about these Terms of Service can be directed through the
+            <a href="/contact">contact page</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .legal-page {
+    padding-top: 80px;
+  }
+
+  .page-hero {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+    color: var(--color-white);
+    padding: var(--spacing-lg) 0;
+    text-align: center;
+  }
+
+  .page-hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .page-hero p {
+    opacity: 0.8;
+  }
+
+  .legal-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .legal-content h2 {
+    font-size: 1.5rem;
+    margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text);
+  }
+
+  .legal-content h2:first-child {
+    margin-top: 0;
+  }
+
+  .legal-content p {
+    color: var(--color-text-light);
+    line-height: 1.8;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .legal-content ul {
+    color: var(--color-text-light);
+    line-height: 1.8;
+    margin-bottom: var(--spacing-md);
+    padding-left: var(--spacing-md);
+  }
+
+  .legal-content li {
+    margin-bottom: var(--spacing-xs);
+  }
+
+  .legal-content a {
+    color: var(--color-primary);
+  }
+</style>

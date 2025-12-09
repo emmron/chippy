@@ -1,0 +1,165 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  showCta?: boolean;
+  backgroundImage?: string;
+}
+
+const {
+  title,
+  subtitle,
+  showCta = true,
+  backgroundImage = '/hero-bg.jpg'
+} = Astro.props;
+---
+
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content container">
+    <h1 class="hero-title">{title}</h1>
+    {subtitle && <p class="hero-subtitle">{subtitle}</p>}
+    {showCta && (
+      <div class="hero-cta">
+        <a href="/booking" class="btn btn-primary">Book an Experience</a>
+        <a href="/content" class="btn btn-secondary">Exclusive Content</a>
+      </div>
+    )}
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-indicator"></div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 50%, var(--color-accent) 100%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('/hero-pattern.svg');
+    background-size: 100px;
+    opacity: 0.05;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at center, transparent 0%, rgba(30, 58, 79, 0.4) 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: center;
+    color: var(--color-white);
+    padding: var(--spacing-xl) var(--spacing-md);
+    animation: fadeInUp 1s ease-out;
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 700;
+    margin-bottom: var(--spacing-md);
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    letter-spacing: 2px;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    max-width: 600px;
+    margin: 0 auto var(--spacing-lg);
+    opacity: 0.9;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-cta .btn-secondary {
+    border-color: var(--color-white);
+    color: var(--color-white);
+  }
+
+  .hero-cta .btn-secondary:hover {
+    background: var(--color-white);
+    color: var(--color-primary-dark);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: var(--spacing-md);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    color: var(--color-white);
+    opacity: 0.7;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .scroll-indicator {
+    width: 2px;
+    height: 30px;
+    background: var(--color-white);
+    animation: scroll 2s infinite;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scroll {
+    0%, 100% {
+      opacity: 0.3;
+      transform: scaleY(0.5);
+    }
+    50% {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-cta {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-cta .btn {
+      width: 100%;
+      max-width: 280px;
+    }
+  }
+</style>

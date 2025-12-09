@@ -1,0 +1,438 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="About Me" description="Learn more about Chippy Frey - elite companion services">
+  <Header />
+
+  <main class="about-page">
+    <!-- Hero -->
+    <section class="page-hero">
+      <div class="container">
+        <h1>About Me</h1>
+        <p>Get to know the person behind the experience</p>
+      </div>
+    </section>
+
+    <!-- Main About -->
+    <section class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-images">
+            <img src="/images/IMG_1142.jpeg" alt="Chippy Frey" class="main-image" />
+            <div class="secondary-images">
+              <img src="/images/IMG_1143.jpeg" alt="Chippy Frey" />
+              <img src="/images/IMG_1144.jpeg" alt="Chippy Frey" />
+            </div>
+          </div>
+
+          <div class="about-content">
+            <h2>Hello, I'm Chippy</h2>
+            <p class="intro">
+              A sophisticated companion dedicated to creating memorable experiences
+              for discerning individuals who appreciate quality, elegance, and genuine connection.
+            </p>
+
+            <p>
+              With over five years of experience in the companion industry, I've had the pleasure
+              of accompanying clients to some of the most prestigious events, finest restaurants,
+              and exotic destinations around the world. My approach combines natural charm,
+              intellectual curiosity, and a genuine desire to ensure every moment we share is exceptional.
+            </p>
+
+            <p>
+              I believe that true companionship goes beyond appearances. It's about creating
+              an atmosphere of comfort, engaging conversation, and mutual respect. Whether
+              you're seeking a captivating presence for a high-profile event or simply
+              someone to share a quiet dinner with, I bring the same level of dedication
+              and authenticity to every encounter.
+            </p>
+
+            <div class="personal-details">
+              <h3>A Few Things About Me</h3>
+              <ul>
+                <li><strong>Education:</strong> Bachelor's in Communications</li>
+                <li><strong>Languages:</strong> English (native), French (conversational)</li>
+                <li><strong>Interests:</strong> Fine dining, art galleries, travel, literature</li>
+                <li><strong>Style:</strong> Classic elegance with a modern twist</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class="section values-section">
+      <div class="container">
+        <h2 class="section-title">My Values</h2>
+
+        <div class="values-grid">
+          <div class="value-card">
+            <div class="value-icon">🔒</div>
+            <h3>Discretion</h3>
+            <p>Your privacy is paramount. All interactions and personal information remain strictly confidential.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">✨</div>
+            <h3>Excellence</h3>
+            <p>I hold myself to the highest standards in presentation, conversation, and overall experience.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">💎</div>
+            <h3>Authenticity</h3>
+            <p>Genuine connection matters. I bring my true self to every interaction, creating real rapport.</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">🤝</div>
+            <h3>Respect</h3>
+            <p>Mutual respect is the foundation of every encounter. Your comfort and boundaries are always honored.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What to Expect -->
+    <section class="section expect-section">
+      <div class="container">
+        <div class="expect-grid">
+          <div class="expect-content">
+            <h2>What to Expect</h2>
+            <p>
+              When you book an experience with me, you're not just getting a companion—you're
+              gaining a partner dedicated to making your time together exceptional.
+            </p>
+
+            <ul class="expect-list">
+              <li>
+                <strong>Preparation:</strong> I take time to understand your preferences and
+                expectations before our meeting.
+              </li>
+              <li>
+                <strong>Presentation:</strong> I arrive impeccably dressed and groomed,
+                appropriate for the occasion.
+              </li>
+              <li>
+                <strong>Engagement:</strong> Thoughtful conversation, genuine interest, and
+                attentive company throughout our time together.
+              </li>
+              <li>
+                <strong>Adaptability:</strong> Whether the evening calls for sophistication
+                or playfulness, I adjust to complement the mood.
+              </li>
+              <li>
+                <strong>Professionalism:</strong> Clear communication, punctuality, and
+                respect for agreed-upon terms.
+              </li>
+            </ul>
+          </div>
+          <div class="expect-image">
+            <img src="/images/IMG_1141.jpeg" alt="Chippy Frey" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Ready to Connect?</h2>
+          <p>I'd love to hear from you and learn how I can make your next occasion unforgettable.</p>
+          <div class="cta-buttons">
+            <a href="/booking" class="btn btn-primary">Book an Experience</a>
+            <a href="/contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .about-page {
+    padding-top: 80px;
+  }
+
+  .page-hero {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+    color: var(--color-white);
+    padding: var(--spacing-xl) 0;
+    text-align: center;
+  }
+
+  .page-hero h1 {
+    font-size: 3rem;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .page-hero p {
+    font-size: 1.25rem;
+    opacity: 0.9;
+  }
+
+  /* About Grid */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--spacing-xl);
+    align-items: start;
+  }
+
+  .about-images {
+    position: sticky;
+    top: 100px;
+  }
+
+  .main-image {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .secondary-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .secondary-images img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+  }
+
+  .about-content h2 {
+    font-size: 2.25rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text);
+  }
+
+  .about-content .intro {
+    font-size: 1.25rem;
+    color: var(--color-primary);
+    line-height: 1.7;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .about-content p {
+    color: var(--color-text-light);
+    line-height: 1.8;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .personal-details {
+    background: var(--color-background);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    margin-top: var(--spacing-lg);
+  }
+
+  .personal-details h3 {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text);
+  }
+
+  .personal-details ul {
+    list-style: none;
+  }
+
+  .personal-details li {
+    padding: var(--spacing-xs) 0;
+    color: var(--color-text-light);
+  }
+
+  .personal-details strong {
+    color: var(--color-text);
+  }
+
+  /* Values Section */
+  .values-section {
+    background: var(--color-background-alt);
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-md);
+  }
+
+  .value-card {
+    background: var(--color-white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+  }
+
+  .value-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .value-icon {
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .value-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-text);
+  }
+
+  .value-card p {
+    color: var(--color-text-light);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  /* What to Expect */
+  .expect-section {
+    background: var(--color-white);
+  }
+
+  .expect-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--spacing-xl);
+    align-items: center;
+  }
+
+  .expect-content h2 {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-md);
+    color: var(--color-text);
+  }
+
+  .expect-content > p {
+    color: var(--color-text-light);
+    line-height: 1.8;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .expect-list {
+    list-style: none;
+  }
+
+  .expect-list li {
+    padding: var(--spacing-sm) 0;
+    padding-left: 28px;
+    position: relative;
+    color: var(--color-text-light);
+    line-height: 1.6;
+  }
+
+  .expect-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--color-primary);
+    font-weight: bold;
+  }
+
+  .expect-list strong {
+    color: var(--color-text);
+  }
+
+  .expect-image img {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--color-background);
+  }
+
+  .cta-box {
+    background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+    color: var(--color-white);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .cta-box h2 {
+    font-size: 2rem;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .cta-box p {
+    opacity: 0.9;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+  }
+
+  .cta-box .btn-primary {
+    background: var(--color-white);
+    color: var(--color-primary-dark);
+  }
+
+  .cta-box .btn-secondary {
+    border-color: var(--color-white);
+    color: var(--color-white);
+  }
+
+  .cta-box .btn-secondary:hover {
+    background: var(--color-white);
+    color: var(--color-primary-dark);
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .values-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .page-hero h1 {
+      font-size: 2.25rem;
+    }
+
+    .about-grid,
+    .expect-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-images {
+      position: static;
+    }
+
+    .expect-image {
+      order: -1;
+    }
+
+    .values-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cta-buttons .btn {
+      width: 100%;
+      max-width: 280px;
+    }
+  }
+</style>
