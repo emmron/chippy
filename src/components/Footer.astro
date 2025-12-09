@@ -1,17 +1,11 @@
 ---
 const currentYear = new Date().getFullYear();
 
-const socialLinks = [
-  { name: 'Twitter', href: '#', icon: 'twitter' },
-  { name: 'Instagram', href: '#', icon: 'instagram' },
-];
-
 const quickLinks = [
   { href: '/services', label: 'Services' },
   { href: '/content', label: 'Exclusive Content' },
   { href: '/booking', label: 'Book Appointment' },
   { href: '/about', label: 'About Me' },
-  { href: '/contact', label: 'Contact' },
 ];
 ---
 
@@ -24,13 +18,7 @@ const quickLinks = [
           Elite companion services for discerning clientele.
           Sophistication, discretion, and unforgettable experiences.
         </p>
-        <div class="social-links">
-          {socialLinks.map(link => (
-            <a href={link.href} class="social-link" aria-label={link.name}>
-              <span class="social-icon">{link.icon[0].toUpperCase()}</span>
-            </a>
-          ))}
-        </div>
+        <a href="mailto:biggyb417@gmail.com" class="email-link">biggyb417@gmail.com</a>
       </div>
 
       <div class="footer-links">
@@ -45,7 +33,7 @@ const quickLinks = [
       <div class="footer-contact">
         <h4>Get in Touch</h4>
         <p>Available for bookings and inquiries</p>
-        <a href="/contact" class="btn btn-secondary">Contact Me</a>
+        <a href="mailto:biggyb417@gmail.com" class="btn btn-secondary">Email Me</a>
       </div>
     </div>
 
@@ -86,26 +74,15 @@ const quickLinks = [
     margin-bottom: var(--spacing-md);
   }
 
-  .social-links {
-    display: flex;
-    gap: var(--spacing-sm);
+  .email-link {
+    display: inline-block;
+    color: var(--color-accent-light);
+    font-size: 1.125rem;
+    transition: color 0.3s ease;
   }
 
-  .social-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: var(--radius-full);
-    background: rgba(255, 255, 255, 0.1);
+  .email-link:hover {
     color: var(--color-white);
-    transition: all 0.3s ease;
-  }
-
-  .social-link:hover {
-    background: var(--color-primary);
-    transform: translateY(-3px);
   }
 
   .footer-links h4,
@@ -175,10 +152,6 @@ const quickLinks = [
       grid-template-columns: 1fr;
       gap: var(--spacing-md);
       text-align: center;
-    }
-
-    .social-links {
-      justify-content: center;
     }
 
     .footer-bottom {
